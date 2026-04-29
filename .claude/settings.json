@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+
+  "defaultMode": "plan",
+
+  "permissions": {
+    "deny": [
+      "Edit",
+      "Write",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(git *)",
+      "Bash(python *)",
+      "Bash(python3 *)",
+      "Bash(node *)",
+      "Bash(docker *)",
+      "Bash(make *)",
+      "Bash(gradle *)",
+      "Bash(mvn *)",
+      "Bash(yarn *)",
+      "Bash(pip *)",
+      "Bash(pip3 *)",
+      "Bash(ruby *)",
+      "Bash(bundle *)",
+      "Bash(cargo *)",
+      "Bash(go *)"
+    ],
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "WebFetch",
+      "WebSearch",
+      "Skill"
+    ]
+  },
+
+  "mcpServers": {
+    "notion": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@notionhq/mcp",
+        "--api-key",
+        "${NOTION_API_KEY}"
+      ],
+      "env": {
+        "NOTION_API_KEY": "${NOTION_API_KEY}"
+      }
+    },
+    "jira": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@atlassian/jira-mcp",
+        "--api-url",
+        "${JIRA_URL}",
+        "--username",
+        "${JIRA_USERNAME}",
+        "--api-token",
+        "${JIRA_API_TOKEN}"
+      ],
+      "env": {
+        "JIRA_URL": "${JIRA_URL}",
+        "JIRA_USERNAME": "${JIRA_USERNAME}",
+        "JIRA_API_TOKEN": "${JIRA_API_TOKEN}"
+      }
+    },
+    "linear": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "linear-mcp-server",
+        "--api-key",
+        "${LINEAR_API_KEY}"
+      ],
+      "env": {
+        "LINEAR_API_KEY": "${LINEAR_API_KEY}"
+      }
+    }
+  },
+
+  "env": {
+    "NOTION_API_KEY": "",
+    "JIRA_URL": "",
+    "JIRA_USERNAME": "",
+    "JIRA_API_TOKEN": "",
+    "LINEAR_API_KEY": ""
+  }
+}

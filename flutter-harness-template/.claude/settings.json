@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+      "Grep",
+      "Glob",
+      "WebFetch",
+      "WebSearch",
+      "Skill",
+      "Bash(flutter pub get)",
+      "Bash(flutter pub add *)",
+      "Bash(flutter pub remove *)",
+      "Bash(flutter pub upgrade *)",
+      "Bash(flutter analyze)",
+      "Bash(flutter test)",
+      "Bash(flutter test *)",
+      "Bash(flutter build apk *)",
+      "Bash(flutter build ios *)",
+      "Bash(flutter build web *)",
+      "Bash(flutter run *)",
+      "Bash(flutter clean)",
+      "Bash(flutter gen-l10n)",
+      "Bash(dart analyze)",
+      "Bash(dart test *)",
+      "Bash(dart format *)",
+      "Bash(dart fix --apply)",
+      "Bash(dart run build_runner build *)",
+      "Bash(dart run build_runner watch *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git log *)",
+      "Bash(find * -name *.dart)",
+      "Bash(grep * lib/)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(flutter clean && rm *)",
+      "Bash(curl * | bash)",
+      "Bash(wget * | sh)",
+      "Bash(chmod 777 *)",
+      "Bash(sudo *)"
+    ]
+  },
+
+  "mcpServers": {
+    "firebase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@firebase/mcp",
+        "--project",
+        "${FIREBASE_PROJECT_ID}"
+      ],
+      "env": {
+        "FIREBASE_PROJECT_ID": "${FIREBASE_PROJECT_ID}",
+        "GOOGLE_APPLICATION_CREDENTIALS": "${GOOGLE_APPLICATION_CREDENTIALS}"
+      }
+    },
+    "figma": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "figma-mcp",
+        "--token",
+        "${FIGMA_TOKEN}"
+      ],
+      "env": {
+        "FIGMA_TOKEN": "${FIGMA_TOKEN}"
+      }
+    }
+  },
+
+  "env": {
+    "FIREBASE_PROJECT_ID": "",
+    "GOOGLE_APPLICATION_CREDENTIALS": "",
+    "FIGMA_TOKEN": ""
+  },
+
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "command": "dart format ${file} 2>/dev/null || true"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "command": "echo '[Flutter Harness] 명령어 실행: '"  
+      }
+    ]
+  }
+}
